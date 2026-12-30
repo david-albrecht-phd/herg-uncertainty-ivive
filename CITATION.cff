@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, workflow, or biophysical feature module in research or education, please cite this release."
+type: software
+title: "herg-uncertainty-ivive: Uncertainty-Aware Kv11.1 (hERG) Cardiotoxicity Prediction and FDA CiPA IVIVE Bridge"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/david-albrecht-phd/herg-uncertainty-ivive"
+authors:
+  - family-names: "Albrecht"
+    given-names: "David"
+keywords:
+  - "hERG"
+  - "Kv11.1"
+  - "cardiotoxicity"
+  - "safety pharmacology"
+  - "conformal prediction"
+  - "MAPIE"
+  - "IVIVE"
+  - "FDA CiPA"
+  - "cheminformatics"
+  - "SHAP"
+abstract: >-
+  A zero-leakage, SHA-256-audited preclinical safety pharmacology ML pipeline
+  combining 26 mechanistic Kv11.1 pore-binding and ADME/PAINS descriptors,
+  MAPIE marginal and Mondrian conformal uncertainty quantification, TreeSHAP
+  biophysical attribution, and an illustrative 12-drug FDA CiPA multi-channel
+  IVIVE safety-margin bridge explaining verapamil and ranolazine false alarms.

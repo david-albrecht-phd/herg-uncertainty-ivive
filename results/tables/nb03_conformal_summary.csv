@@ -1,0 +1,7 @@
+method,target_conf,alpha,emp_cov_all,cov_Y0_nonblk,cov_Y1_blocker,singleton_pct,abstain_pct,empty_pct,n_singletons,singleton_acc,singleton_mcc
+MAPIE_Marginal,80%,0.2,75.0,28.6,95.3,90.2,0.0,9.8,83,83.1,0.51
+MAPIE_Marginal,90%,0.1,84.8,53.6,98.4,82.6,17.4,0.0,76,81.6,0.367
+MAPIE_Marginal,95%,0.05,93.5,78.6,100.0,58.7,41.3,0.0,54,88.9,0.47
+Mondrian_ClassCond,80%,0.2,83.7,71.4,89.1,87.0,13.0,0.0,80,81.2,0.548
+Mondrian_ClassCond,90%,0.1,95.7,96.4,95.3,37.0,63.0,0.0,34,88.2,0.771
+Mondrian_ClassCond,95%,0.05,98.9,100.0,98.4,19.6,80.4,0.0,18,94.4,0.894

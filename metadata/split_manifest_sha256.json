@@ -1,0 +1,38 @@
+{
+  "random_state": 42,
+  "max_val_test_scaffold_size": 15,
+  "n_raw_rows": 655,
+  "n_curated_unique": 607,
+  "files": {
+    "raw_csv": {
+      "filename": "tdc_herg_raw.csv",
+      "size_kb": 35.24,
+      "sha256": "a59a812110d4a5fcb710fca189628468032817332d99b85eebf7e4263fc8287e"
+    },
+    "curation_audit_log": {
+      "filename": "herg_curation_audit_log.csv",
+      "size_kb": 8.2,
+      "sha256": "0b7ee2bf6e3c8d70ae9060260e7e3f9f230a461b8ebdbd67ee0340c764384619"
+    },
+    "master": {
+      "filename": "herg_curated_master.csv",
+      "size_kb": 94.49,
+      "sha256": "3e3b98dab739ac784abbc1aacc24f73fc42a914810edf5ac6f9295a2e667199a"
+    },
+    "train": {
+      "filename": "herg_train.csv",
+      "size_kb": 63.88,
+      "sha256": "e19f02bc4327b7b493bd1c7c6ec8474bbbed322ce9a9b3cefe190be39edcc946"
+    },
+    "cal_val": {
+      "filename": "herg_cal_val.csv",
+      "size_kb": 14.79,
+      "sha256": "4d18f1baf40bb2545495a4f494b21a528b4eadd2796da95c522d57250ee3b825"
+    },
+    "test_sealed": {
+      "filename": "herg_test_sealed.csv",
+      "size_kb": 16.06,
+      "sha256": "fa1d846a429801a8e1f1136d54b7a30df84e5d88bba511f4d00eb49719c55187"
+    }
+  }
+}

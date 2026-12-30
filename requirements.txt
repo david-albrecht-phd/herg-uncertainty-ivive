@@ -1,0 +1,11 @@
+# Exact dependency versions verified on Google Colab (Python 3) for herg-uncertainty-ivive v1.0.0
+rdkit==2026.09.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+mapie==1.6.0
+shap==0.54.1
+pandas==2.2.3
+numpy==2.4.6
+scipy==1.16.3
+matplotlib==3.10.0
+joblib==1.6.0

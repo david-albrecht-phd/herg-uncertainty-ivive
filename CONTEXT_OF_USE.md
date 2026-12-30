@@ -32,7 +32,7 @@
 
 ## 4. Governance & Spent-Test Declaration (`v1.0.0`)
 - **Test Set Permanently Spent:** `herg_test_sealed.csv` (`n=92`, SHA-256 `fa1d846a429801a8...`) was unsealed **exactly once** on 2026-12-29 after pre-registration and is now **permanently spent for `v1.0.0`**. No threshold tuning, model switching, or feature edits will ever be re-evaluated on these 92 compounds. Any future modeling upgrade (`v2.0+`) must use a newly curated, InChIKey- and scaffold-deduplicated external dataset.
-- **Independent Blind Audit:** Passed two blind adversarial reviews (**Reviewer 2**, Checkpoints 1 & 2: `PASS WITH MINOR NOTES`, `0` Fatal issues).
+- **Development & Adversarial Audit Disclosure:** Developed under a human-directed, AI-assisted workflow (Google Gemini) separating implementation from two context-isolated AI adversarial audits (Checkpoints 1 & 2: `PASS WITH MINOR NOTES`, `0` Fatal flaws). These automated stress-tests are **not** external human peer review; all scientific design, execution, cryptographic/statistical verification, and final accountability rest with the human author.
 
 ---
 

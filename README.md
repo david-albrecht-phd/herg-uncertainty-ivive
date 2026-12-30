@@ -8,6 +8,46 @@
 
 ---
 
+<details>
+<summary><strong>Glossary of Pharmacology &amp; Machine Learning Terms (Click to Expand)</strong></summary>
+
+#### Safety Pharmacology, Electrophysiology & Cheminformatics
+
+| Term / Acronym | Plain-English Meaning |
+| :--- | :--- |
+| **hERG (K<sub>v</sub>11.1 / I<sub>Kr</sub>)** | A cardiac potassium channel that repolarizes ("resets") heart muscle cells after each beat; blocking it delays electrical recovery (QT prolongation). |
+| **IC<sub>50</sub>** | Half-maximal inhibitory concentration—the drug concentration that blocks 50% of channel current in a patch-clamp assay (lower IC<sub>50</sub> = more potent blocker; TDC labels compounds with IC<sub>50</sub> &lt; 10 μM as blockers). |
+| **TdP (Torsades de Pointes)** | A rare, potentially fatal polymorphic ventricular arrhythmia triggered when unopposed hERG block delays cardiac repolarization. |
+| **IVIVE** | *In Vitro–to–In Vivo Extrapolation*—translating lab dish measurements (like patch-clamp IC<sub>50</sub>) into human clinical risk by accounting for real unbound drug exposure. |
+| **C<sub>max,free</sub>** | Peak *unbound* (free, active) drug concentration in human blood plasma at therapeutic doses; only unbound drug can access the cardiac channel. |
+| **Redfern Safety Margin** | Ratio of in vitro hERG potency to clinical free exposure (IC<sub>50,hERG</sub> / C<sub>max,free</sub>); historically, a ≥ 30× margin separates most safe drugs from torsadogens. |
+| **FDA CiPA & MICE** | *Comprehensive in Vitro Proarrhythmia Assay* & *Multiple Ion Channel Effects*—the regulatory paradigm showing that blocking inward calcium (Ca<sub>v</sub>1.2) or late sodium (Na<sub>v</sub>1.5-late) currents offsets hERG block, rescuing safe drugs like verapamil and ranolazine. |
+| **LogP / TPSA / MolMR** | Core 2D physicochemical descriptors: lipophilicity (`LogP`, fat solubility), topological polar surface area (`TPSA`, polarity), and molar refractivity (`MolMR`, steric bulk/polarizability). |
+| **PAINS** | *Pan-Assay Interference Compounds*—chemical substructures known to trigger false assay signals across screens. |
+| **Bemis–Murcko Scaffold** | The core ring-and-linker backbone of a molecule; splitting data by scaffold ensures the model is tested strictly on novel chemical series it has never seen. |
+| **T<sub>max</sub> (Tanimoto Similarity)** | Structural similarity (`0` to `1`) between a test molecule and its closest neighbor in the training set; molecules below `0.30` are Out-of-Domain (OOD). |
+| **InChIKey** | A standardized, fixed-length chemical identifier hash used to catch exact duplicate molecules across different datasets regardless of how their SMILES strings are drawn. |
+
+#### Machine Learning, Calibration & Uncertainty Quantification
+
+| Term / Acronym | Plain-English Meaning |
+| :--- | :--- |
+| **ROC-AUC** | *Area Under the Receiver Operating Characteristic Curve* (`0.5` = random coin flip, `1.0` = perfect ranking); measures how well the model ranks blockers above non-blockers across all cutoffs. |
+| **PR-AUC** | *Area Under the Precision–Recall Curve*; more informative than ROC-AUC on imbalanced datasets because it focuses on accurately identifying the positive (blocker) class. |
+| **MCC** | *Matthews Correlation Coefficient* (`-1` to `+1`, `0` = random); a strict balanced summary of all four confusion-matrix cells (TP, TN, FP, FN) at a fixed cutoff (here `p ≥ 0.50`). |
+| **Brier Score** | Mean squared error of predicted probabilities (`0` = perfect, lower is better); penalizes confident wrong predictions. |
+| **ECE** | *Expected Calibration Error*; average gap between a model's predicted blocker percentage (e.g., 80%) and how often those drugs are actually blockers in reality. |
+| **CV & OOF** | *Cross-Validation* & *Out-of-Fold* predictions—evaluating models strictly on held-out folds inside the training set so no test data leaks during development. |
+| **Conformal Prediction (MAPIE / LAC)** | A distribution-free framework wrapping any classifier to output prediction sets (`{0}`, `{1}`, or `{0,1}`) with finite-sample coverage guarantees using a separate calibration set (`cal_val`). *LAC* (*Least Ambiguous Set-Valued Classifier*) uses `1 − P(class)` as its uncertainty score. |
+| **Mondrian Conformal** | Class-conditional conformal prediction that computes separate uncertainty cutoffs for safe drugs (`Y=0`) and blockers (`Y=1`) to prevent minority-class undercoverage. |
+| **Abstention (`{0,1}`)** | When the model's uncertainty exceeds its conformal budget and it outputs *both* labels—explicitly saying *"I don't know; run patch-clamp"* instead of guessing. |
+| **TreeSHAP** | Exact game-theoretic feature attribution for tree models showing how much each descriptor pushed an individual drug's predicted probability up (`+`) or down (`-`). |
+| **Y-Randomization** | A negative control that shuffles the true labels (`Y`) before training; a leak-free pipeline must collapse to random chance (`ROC-AUC ≈ 0.50`). |
+| **Clopper–Pearson 95% CI** | Exact statistical confidence interval for small-sample proportions (used on our 12-drug CiPA reference panel to avoid overstating `8/8` or `4/4` ratios). |
+| **SHA-256 Hash** | A cryptographic digital fingerprint sealing the train, calibration, and test CSV files so any accidental edit is detected immediately. |
+
+</details>
+
 ## Governance & Spent-Test Declaration
 
 > **TEST SET PERMANENTLY SPENT (`v1.0.0`):** `herg_test_sealed.csv` (`n = 92` compounds, 53 unseen 2D Bemis–Murcko scaffolds, SHA-256 `fa1d846a429801a8...`) was unsealed **exactly once** under a pre-registered protocol (`Kv11_Desc + RandomForest`, `Raw_RF` probabilities, `p >= 0.50`, 90% conformal target). No post-unblinding tuning, threshold adjustment, or comparator switching was performed, and this test split is now **permanently retired**. See [`CONTEXT_OF_USE.md`](CONTEXT_OF_USE.md) for the full regulatory-style Model Card.

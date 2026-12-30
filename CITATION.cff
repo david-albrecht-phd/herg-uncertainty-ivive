@@ -9,6 +9,7 @@ repository-code: "https://github.com/david-albrecht-phd/herg-uncertainty-ivive"
 authors:
   - family-names: "Albrecht"
     given-names: "David"
+    orcid: "https://orcid.org/0000-0003-3137-8703"
 keywords:
   - "hERG"
   - "Kv11.1"

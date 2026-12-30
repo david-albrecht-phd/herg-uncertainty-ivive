@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v1.0.0_(Test_Vault_Spent)-informational.svg)](#governance--spent-test-declaration)
-[![Audit](https://img.shields.io/badge/Blind_Audit-PASS_WITH_MINOR_NOTES-brightgreen.svg)](#independent-audit--governance)
+[![Workflow](https://img.shields.io/badge/Workflow-Human--Directed_AI_%2B_Adversarial_Audit-teal.svg)](#development-workflow--ai-transparency)
 
 > **Research Question & Translational Impact:** Standard 2D hERG classifiers optimize headline AUROC while failing two real-world drug-discovery tests: they produce overconfident errors on novel chemical scaffolds, and they flag clinically safe multi-channel drugs like **verapamil** and **ranolazine** as cardiotoxic false alarms. This project separates those two distinct pharmacology problems into an audited, zero-leakage two-stage pipeline: **(Stage A)** mechanistic Kv11.1 pore-binding ML paired with **MAPIE Marginal and Mondrian conformal abstention** and **Tanimoto applicability-domain gating**, followed by **(Stage B)** an illustrative **12-drug FDA CiPA multi-channel IVIVE bridge** integrating unbound exposure (`Cmax,free`) and counterbalancing `Cav1.2` / `Nav1.5-late` Hill curves. *(Research and educational portfolio project only — not for clinical diagnosis or regulatory use.)*
 
@@ -187,5 +187,12 @@ herg-uncertainty-ivive/
 - **`v1.1` (Next):** Interactive Streamlit CiPA Safety-Margin & Hill-Curve Explorer (no changes to `v1.0.0` spent test vault).
 - **Future `v2.0` / External Extension:** Continuous assay-aware `pIC50` regression on deduplicated ChEMBL / `TDC hERG_Karim`, asymmetric Mondrian `CV+`, OOF cost-weighted thresholding, and CNS `Kp,uu,brain` FIH therapeutic-index integration.
 
-## Independent Audit & Governance
-Passed two blind adversarial reviews (**Reviewer 2**, Checkpoint 1 & Checkpoint 2: `PASS WITH MINOR NOTES`, `0` Fatal flaws). Licensed under **Apache License 2.0**.
+## Development Workflow & AI Transparency
+
+This project was built using a **human-directed, AI-assisted R&D workflow** designed to evaluate how rigorous, zero-leakage computational pharmacology can be executed with structured AI collaboration:
+
+- **Human Scientific Ownership:** The author formulated the electrophysiological hypotheses, biophysical feature rationale, data-curation rules, pre-registered sealed-test governance, and translational pharmacology interpretation, executed all code end-to-end, verified outputs and citations independently, and assumes full responsibility for all results and limitations.
+- **Role-Separated AI Assistance:** Large language models (Google Gemini) assisted with Python implementation, literature synthesis, and documentation under a two-role governance protocol separating a **Builder** assistant from a context-isolated **Adversarial Auditor ("Reviewer 2")** with no access to the development conversation.
+- **Scope of the Adversarial Audit (Not External Human Peer Review):** The two checkpoint audits (Checkpoints 1 & 2: `PASS WITH MINOR NOTES`, `0` Fatal leakage flaws) were **context-isolated AI stress-tests**, not external human journal peer review. Every methodological claim is backed directly by executable verification artifacts in this repository—SHA-256 vault hashes, `0` scaffold-overlap assertions, 10-seed Y-randomization, whole-scaffold learning curves, exact TreeSHAP additivity checks, and permanently retired sealed-test logs.
+
+Licensed under **Apache License 2.0**.

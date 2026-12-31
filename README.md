@@ -3,6 +3,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v1.0.0_(Test_Vault_Spent)-informational.svg)](#governance--spent-test-declaration)
 [![Workflow](https://img.shields.io/badge/Workflow-Human--Directed_AI_%2B_Adversarial_Audit-teal.svg)](#development-workflow--ai-transparency)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810561.svg)](https://doi.org/10.5281/zenodo.25810561)
 
 > **Research Question & Translational Impact:** Standard 2D hERG classifiers optimize headline AUROC while failing two real-world drug-discovery tests: they produce overconfident errors on novel chemical scaffolds, and they flag clinically safe multi-channel drugs like **verapamil** and **ranolazine** as cardiotoxic false alarms. This project separates those two distinct pharmacology problems into an audited, zero-leakage two-stage pipeline: **(Stage A)** mechanistic Kv11.1 pore-binding ML paired with **MAPIE Marginal and Mondrian conformal abstention** and **Tanimoto applicability-domain gating**, followed by **(Stage B)** an illustrative **12-drug FDA CiPA multi-channel IVIVE bridge** integrating unbound exposure (`Cmax,free`) and counterbalancing `Cav1.2` / `Nav1.5-late` Hill curves. *(Research and educational portfolio project only — not for clinical diagnosis or regulatory use.)*
 

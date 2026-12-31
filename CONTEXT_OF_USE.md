@@ -1,6 +1,6 @@
 # Context of Use (COU) & Regulatory-Style Model Card — `herg-uncertainty-ivive` (v1.0.0)
 
-> **Research & Educational Disclaimer:** This software and all associated models are a preclinical pharmacology and machine learning research portfolio exercise only. They are **not** validated for clinical decision-making, patient diagnosis, prescribing, or regulatory drug-safety submissions.
+> **Research, Educational, and Methodological Use Only — Not a Medical Device (SaMD):** This software, associated machine learning models, and documentation are provided strictly as an open-source preclinical research prototype and methodological benchmark ("AS IS", without warranty of any kind, per Apache License 2.0 Sections 7–8). It is **not** a Software as a Medical Device (SaMD), is **not** validated or cleared by the FDA, EMA, or any regulatory authority, and must **not** be used for clinical diagnosis, patient care, medical decision-making, or standalone regulatory IND/NDA submissions. All outputs are computational hypotheses requiring independent experimental and domain-expert verification; users assume sole responsibility for any downstream use.
 
 ---
 
@@ -8,6 +8,7 @@
 - **Stage A (2D Mechanistic ML + Conformal Uncertainty):** Early lead-optimization virtual triage of small-molecule candidates for acute in vitro Kv11.1 (hERG) pore blockade (`IC50 < 10 uM` binary endpoint) **prior to** manual patch-clamp prioritization.
 - **Stage B (FDA CiPA Multi-Channel IVIVE Bridge):** Educational and translational demonstration showing why structure-only hERG flags require unbound human exposure (`Cmax,free`) and counterbalancing inward-current profiling (`Cav1.2` / `Nav1.5-late`) before making clinical Torsades de Pointes (TdP) go/no-go calls.
 - **Stage A / Stage B Decoupling Notice:** Stage A predicts acute in vitro hERG blockade from 2D chemical structure; Stage B uses published experimental 37 deg C patch-clamp `IC50` values and unbound clinical `Cmax,free` across the 12 FDA CiPA training drugs (`10/12` overlap `herg_train.csv` by InChIKey). They are presented as a conceptual two-stage translational framework, **not** an end-to-end ML-to-TdP predictor.
+- **Prohibited Uses (Non-Clinical / Non-SaMD Boundary):** Must **not** be used as a Software as a Medical Device (SaMD), for patient-level clinical risk scoring, prescribing, clinical trial safety monitoring, or as a standalone replacement for ICH S7B/E14 patch-clamp assays, Thorough QT (TQT) studies, or regulatory IND/NDA filings.
 
 ---
 
@@ -32,8 +33,7 @@
 
 ## 4. Governance & Spent-Test Declaration (`v1.0.0`)
 - **Test Set Permanently Spent:** `herg_test_sealed.csv` (`n=92`, SHA-256 `fa1d846a429801a8...`) was unsealed **exactly once** on 2026-12-29 after pre-registration and is now **permanently spent for `v1.0.0`**. No threshold tuning, model switching, or feature edits will ever be re-evaluated on these 92 compounds. Any future modeling upgrade (`v2.0+`) must use a newly curated, InChIKey- and scaffold-deduplicated external dataset.
-- **Development & Adversarial Audit Disclosure:** Developed under a human-directed, AI-assisted workflow (Google Gemini) separating implementation from two context-isolated AI adversarial audits (Checkpoints 1 & 2: `PASS WITH MINOR NOTES`, `0` Fatal flaws). These automated stress-tests are **not** external human peer review; all scientific design, execution, cryptographic/statistical verification, and final accountability rest with the human author.
-
+- **AI Assistance & Verification Disclosure:** Generative AI tools (Google Gemini) were used as a coding, literature-synthesis, and editorial collaborator under a structured human-directed Builder / context-isolated blind Reviewer 2 governance workflow. Blind AI auditing served exclusively as internal methodological stress-testing and does **not** constitute external human peer review. The human author formulated all scientific questions, domain features, and validation protocols, independently executed and verified all code, SHA-256 split audits, statistical checks, and literature citations, and assumes full responsibility for all content and conclusions.
 ---
 
 ## 5. Upstream Data & Literature Attribution

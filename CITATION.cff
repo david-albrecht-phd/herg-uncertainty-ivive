@@ -22,8 +22,10 @@ keywords:
   - "cheminformatics"
   - "SHAP"
 abstract: >-
-  A zero-leakage, SHA-256-audited preclinical safety pharmacology ML pipeline
-  combining 26 mechanistic Kv11.1 pore-binding and ADME/PAINS descriptors,
-  MAPIE marginal and Mondrian conformal uncertainty quantification, TreeSHAP
-  biophysical attribution, and an illustrative 12-drug FDA CiPA multi-channel
-  IVIVE safety-margin bridge explaining verapamil and ranolazine false alarms.
+  An open-source preclinical research prototype and methodological benchmark
+  (Apache-2.0, "AS IS"; not a medical device / not SaMD; not for clinical or
+  standalone regulatory use) implementing a zero-leakage, SHA-256-audited
+  Kv11.1 (hERG) cardiotoxicity ML pipeline with 26 mechanistic pore-binding
+  and ADME/PAINS descriptors, MAPIE marginal and Mondrian conformal
+  uncertainty quantification, TreeSHAP biophysical attribution, and an
+  illustrative 12-drug FDA CiPA multi-channel IVIVE bridge.

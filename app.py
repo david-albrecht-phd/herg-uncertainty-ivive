@@ -443,15 +443,15 @@ with tab_single:
             with st.expander("Conformal Quantiles & Safety-Pharmacology Caveat (Reviewer 2 Audited)", expanded=False):
                 q = bundle["conformal_quantiles"][conf_level]
                 st.markdown(
-                    f"- **Frozen `cal_val` Quantiles ({conf_level}% target, `n=91`):** "
-                    f"Marginal `min_p = {q['marginal_min_p']:.4f}` (`q = {q['marginal_q']:.4f}`) | "
-                    f"Mondrian `Y=0 min_p = {q['mondrian_min_p_y0']:.4f}`, `Y=1 min_p = {q['mondrian_min_p_y1']:.4f}`.
-"
-                    f"- **Safety-Pharmacology Paradox:** At `90%`, symmetric Mondrian protects safe drugs (`96.4%` Y=0 coverage) "
-                    f"at `63.0%` abstention, but raises `min_p(Y=1)` to `0.5763`—so ultra-polar/non-canonical blockers with `p < 0.50` "
-                    f"can receive confident `Non-Blocker {{0}}` calls. Always inspect `LogP`/`TPSA` and `Tmax`.
-"
-                    f"- **TreeSHAP Exact Additivity Check:** `|base ({res['shap_base']:.4f}) + sum(SHAP) - P(Blocker)| = {res['shap_additivity_err']:.2e}`."
+                    "\n".join([
+                        f"- **Frozen `cal_val` Quantiles ({conf_level}% target, `n=91`):** "
+                        f"Marginal `min_p = {q['marginal_min_p']:.4f}` (`q = {q['marginal_q']:.4f}`) | "
+                        f"Mondrian `Y=0 min_p = {q['mondrian_min_p_y0']:.4f}`, `Y=1 min_p = {q['mondrian_min_p_y1']:.4f}`.",
+                        f"- **Safety-Pharmacology Paradox:** At `90%`, symmetric Mondrian protects safe drugs (`96.4%` Y=0 coverage) "
+                        f"at `63.0%` abstention, but raises `min_p(Y=1)` to `0.5763`—so ultra-polar/non-canonical blockers with `p < 0.50` "
+                        f"can receive confident `Non-Blocker {{0}}` calls. Always inspect `LogP`/`TPSA` and `Tmax`.",
+                        f"- **TreeSHAP Exact Additivity Check:** `|base ({res['shap_base']:.4f}) + sum(SHAP) - P(Blocker)| = {res['shap_additivity_err']:.2e}`.",
+                    ])
                 )
 
         # 4. Stage B Section — Seamlessly Rendered on the Same Screen When Toggle is ON

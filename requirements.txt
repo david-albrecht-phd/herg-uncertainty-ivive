@@ -1,11 +1,10 @@
-# Exact dependency versions verified on Google Colab (Python 3) for herg-uncertainty-ivive v1.0.0
-rdkit==2026.09.3
+# Verified dependencies for herg-uncertainty-ivive v1.1 (Streamlit Community Cloud & Local)
+streamlit>=1.40.0
+plotly>=5.24.0
+rdkit>=2024.9.1
 scikit-learn==1.6.1
-xgboost==3.4.1
-mapie==1.6.0
-shap==0.54.1
-pandas==2.2.3
-numpy==2.4.6
-scipy==1.16.3
-matplotlib==3.10.0
-joblib==1.6.0
+shap>=0.46.0
+pandas>=2.2.0
+numpy>=2.0.0,<3.0.0
+scipy>=1.13.0
+joblib>=1.4.0

@@ -1,0 +1,13 @@
+drug,tdp_risk,smiles,cmax_free_uM,ic50_herg_uM,ic50_cav12_uM,ic50_nav15_late_uM,mechanism_note
+Dofetilide,High,CN(CCOc1ccc(NS(C)(=O)=O)cc1)CCc1ccc(NS(C)(=O)=O)cc1,0.002,0.005,26.7,750.0,Pure selective hERG block; zero inward offset
+Quinidine,High,C=C[C@H]1CN2CC[C@H]1C[C@H]2[C@@H](O)c1ccnc2ccc(OC)cc12,3.237,0.992,51.6,9.42,"Potent hERG block > Cmax,free; weak Cav1.2 offset"
+Bepridil,High,CC(C)COCC(CN(Cc1ccccc1)c1ccccc1)N1CCCC1,0.033,0.16,2.81,1.81,Potent hERG + trafficking inhibition; weak inward offset at Cmax
+"d,l-Sotalol",High,CC(C)NCC(O)c1ccc(NS(C)(=O)=O)cc1,14.69,81.3,7062.0,10000.0,High free plasma exposure drives unopposed hERG block
+Cisapride,Intermediate,COc1cc(N)c(Cl)cc1C(=O)N[C@H]1CCN(CCCOc2ccc(F)cc2)C[C@H]1OC,0.0026,0.012,9.26,100.0,Selective hERG block; CYP3A4 DDI narrows margin further
+Terfenadine,Intermediate,CC(C)(C)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1,0.004,0.05,0.7,20.1,Narrow baseline margin; severe CYP3A4 DDI spikes parent Cmax
+Chlorpromazine,Intermediate,CN(C)CCCN1c2ccccc2Sc2ccc(Cl)cc21,0.038,1.12,8.19,4.56,Borderline 30x margin; partial NaL/Cav1.2 offset
+Ondansetron,Intermediate,Cc1nccn1CC1CCc2c(c3ccccc3n2C)C1=O,0.139,1.49,22.6,19.2,11x hERG margin with minimal inward current compensation
+Verapamil,Low,COc1ccc(CCN(C)CCCC(C#N)(c2ccc(OC)c(OC)c2)C(C)C)cc1OC,0.081,0.499,0.202,40.0,MICE False Alarm #1: Cav1.2 block (2.5x stronger) cancels hERG
+Ranolazine,Low,COc1ccccc1OCC(O)CN1CCN(CC(=O)Nc2c(C)cccc2C)CC1,1.948,8.27,296.0,7.88,MICE False Alarm #2: Balanced Nav1.5-late block cancels hERG
+Diltiazem,Low,COc1ccc([C@@H]2Sc3ccccc3N(CCN(C)C)C(=O)[C@@H]2OC(C)=O)cc1,0.122,13.2,0.112,21.9,Wide 108x hERG margin + 118x stronger Cav1.2 block
+Mexiletine,Low,CC(N)COc1c(C)cccc1C,2.5,50.0,38.2,8.96,Sub-30x hERG margin rescued by 5.6x stronger Nav1.5-late block

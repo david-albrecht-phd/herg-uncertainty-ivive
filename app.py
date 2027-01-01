@@ -39,7 +39,20 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      .block-container { padding-top: 1.2rem; padding-bottom: 2rem; }
+      .block-container { padding-top: 4.0rem; padding-bottom: 2rem; }
+      [data-testid="stMetricValue"] {
+          font-size: 1.45rem !important;
+          line-height: 1.25 !important;
+          white-space: normal !important;
+          overflow: visible !important;
+          text-overflow: clip !important;
+      }
+      [data-testid="stMetricLabel"] p,
+      [data-testid="stMetricDelta"] div {
+          white-space: normal !important;
+          overflow: visible !important;
+          text-overflow: clip !important;
+      }
       .disclaimer-bar {
           background-color: #FFF8E6;
           border-left: 4px solid #D97706;
@@ -127,7 +140,6 @@ def make_shap_chart(shap_df: pd.DataFrame, top_n: int = 10) -> go.Figure:
     )
     return fig
 
-
 def make_hill_chart(ivive: dict, cmax_free_uM: float, comp_name: str) -> go.Figure:
     cdf = ivive["curves_df"]
     fig = go.Figure()
@@ -135,7 +147,7 @@ def make_hill_chart(ivive: dict, cmax_free_uM: float, comp_name: str) -> go.Figu
         go.Scatter(
             x=cdf["cmax_multiple"],
             y=cdf["hERG_IKr_pct"],
-            name="hERG / Kv11.1 (IKr — Outward)",
+            name="hERG (IKr — Outward)",
             line=dict(color="#C0392B", width=3),
             hovertemplate="Exposure: %{x:.2f}x Cmax,free<br>hERG Block: %{y:.1f}%<extra></extra>",
         )
@@ -144,7 +156,7 @@ def make_hill_chart(ivive: dict, cmax_free_uM: float, comp_name: str) -> go.Figu
         go.Scatter(
             x=cdf["cmax_multiple"],
             y=cdf["Cav12_ICaL_pct"],
-            name="Cav1.2 (ICaL — Inward Offset)",
+            name="Cav1.2 (ICaL — Inward)",
             line=dict(color="#1F6F8B", width=2.4, dash="dash"),
             hovertemplate="Exposure: %{x:.2f}x Cmax,free<br>Cav1.2 Block: %{y:.1f}%<extra></extra>",
         )
@@ -153,28 +165,62 @@ def make_hill_chart(ivive: dict, cmax_free_uM: float, comp_name: str) -> go.Figu
         go.Scatter(
             x=cdf["cmax_multiple"],
             y=cdf["Nav15_INaL_pct"],
-            name="Nav1.5-late (INaL — Inward Offset)",
+            name="Nav1.5-late (INaL — Inward)",
             line=dict(color="#2E8B57", width=2.4, dash="dot"),
             hovertemplate="Exposure: %{x:.2f}x Cmax,free<br>Nav1.5-late Block: %{y:.1f}%<extra></extra>",
         )
     )
-    fig.add_vline(
-        x=1.0, line_width=1.4, line_dash="solid", line_color="#334155",
-        annotation_text=f"1x Cmax,free ({cmax_free_uM:.3g} uM)",
-        annotation_position="top right",
+
+    # Vertical reference lines without inline annotations (avoids Plotly log-axis placement bug)
+    fig.add_vline(x=1.0, line_width=1.5, line_dash="solid", line_color="#334155")
+    fig.add_vline(x=3.0, line_width=1.2, line_dash="dot", line_color="#64748B")
+
+    # Explicit log10-positioned annotations anchored cleanly above the top gridline
+    fig.add_annotation(
+        x=float(np.log10(1.0)),
+        y=1.03,
+        yref="paper",
+        text=f"1x Cmax,free ({cmax_free_uM:.3g} uM)",
+        showarrow=False,
+        xanchor="right",
+        xshift=-4,
+        font=dict(size=11, color="#1E293B"),
     )
-    fig.add_vline(
-        x=3.0, line_width=1.1, line_dash="dot", line_color="#64748B",
-        annotation_text="3x Margin",
-        annotation_position="bottom right",
+    fig.add_annotation(
+        x=float(np.log10(3.0)),
+        y=1.03,
+        yref="paper",
+        text="3x Margin",
+        showarrow=False,
+        xanchor="left",
+        xshift=4,
+        font=dict(size=11, color="#475569"),
     )
-    fig.update_xaxes(type="log", title="Free Exposure Multiple (Conc / Cmax,free)")
+
+    fig.update_xaxes(
+        type="log",
+        range=[-1.5, 2.0],
+        tickvals=[0.05, 0.1, 0.3, 1, 3, 10, 30, 100],
+        ticktext=["0.05x", "0.1x", "0.3x", "1x", "3x", "10x", "30x", "100x"],
+        title="Free Exposure Multiple (Conc / Cmax,free)",
+    )
     fig.update_yaxes(range=[-2, 104], title="Predicted Channel Inhibition (%)")
     fig.update_layout(
-        title=dict(text=f"3-Channel Hill Curves — {comp_name} (h = {ivive['hill_slope']:.2f})", font=dict(size=14)),
-        height=350,
-        margin=dict(l=10, r=15, t=40, b=35),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.32, xanchor="left", x=0),
+        title=dict(
+            text=f"3-Channel Hill Curves — {comp_name} (h = {ivive['hill_slope']:.2f})",
+            font=dict(size=14),
+            y=0.97,
+        ),
+        height=450,
+        margin=dict(l=55, r=20, t=65, b=115),
+        legend=dict(
+            orientation="h",
+            yanchor="top",
+            y=-0.27,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=11),
+        ),
         plot_bgcolor="#FFFFFF",
         paper_bgcolor="#FFFFFF",
     )
@@ -187,7 +233,7 @@ def make_cipa_quadrant_chart(df_cipa: pd.DataFrame, ivive: dict, comp_name: str)
     # Shaded illustrative unopposed zone (Redfern < 30x AND MICE < -0.25)
     fig.add_shape(
         type="rect",
-        x0=0.05, x1=30.0, y0=-4.5, y1=-0.25,
+        x0=0.06, x1=30.0, y0=-4.5, y1=-0.25,
         fillcolor="rgba(220, 38, 38, 0.08)",
         line=dict(width=0),
         layer="below",
@@ -195,19 +241,37 @@ def make_cipa_quadrant_chart(df_cipa: pd.DataFrame, ivive: dict, comp_name: str)
     fig.add_vline(x=30.0, line_dash="dash", line_color="#64748B", line_width=1.2)
     fig.add_hline(y=-0.25, line_dash="dash", line_color="#64748B", line_width=1.2)
 
+    # Custom non-overlapping label positions for the 12 CiPA reference drugs
+    label_positions = {
+        "Quinidine": "top center",
+        "Dofetilide": "bottom center",
+        "Cisapride": "bottom center",
+        "d,l-Sotalol": "bottom center",
+        "Bepridil": "middle left",
+        "Ondansetron": "top center",
+        "Terfenadine": "bottom right",
+        "Chlorpromazine": "middle right",
+        "Ranolazine": "middle left",
+        "Verapamil": "top center",
+        "Mexiletine": "top center",
+        "Diltiazem": "top center",
+    }
+
     palette = {"High": "#C0392B", "Intermediate": "#D97706", "Low": "#16A34A"}
     for tier in ["High", "Intermediate", "Low"]:
         sub = df_cipa[df_cipa["tdp_risk"] == tier]
+        positions = [label_positions.get(d, "top center") for d in sub["drug"]]
         fig.add_trace(
             go.Scatter(
                 x=sub["redfern_margin"],
                 y=sub["mice_offset_log10"],
                 mode="markers+text",
                 text=sub["drug"],
-                textposition="top center",
+                textposition=positions,
                 textfont=dict(size=10, color="#334155"),
-                name=f"CiPA {tier} TdP Ref",
-                marker=dict(size=10, color=palette[tier], opacity=0.82, line=dict(width=1, color="#FFFFFF")),
+                cliponaxis=False,
+                name=f"CiPA {tier} TdP",
+                marker=dict(size=10, color=palette[tier], opacity=0.85, line=dict(width=1, color="#FFFFFF")),
                 hovertemplate=(
                     "<b>%{text}</b> (CiPA " + tier + ")<br>"
                     "Redfern Margin: %{x:.2f}x<br>"
@@ -217,8 +281,8 @@ def make_cipa_quadrant_chart(df_cipa: pd.DataFrame, ivive: dict, comp_name: str)
         )
 
     # Active compound star marker
-    x_star = min(max(ivive["redfern_margin"], 0.06), 1500.0)
-    y_star = min(max(ivive["mice_offset_log10"], -4.3), 3.0)
+    x_star = min(max(ivive["redfern_margin"], 0.07), 1200.0)
+    y_star = min(max(ivive["mice_offset_log10"], -4.3), 2.8)
     fig.add_trace(
         go.Scatter(
             x=[x_star],
@@ -227,7 +291,7 @@ def make_cipa_quadrant_chart(df_cipa: pd.DataFrame, ivive: dict, comp_name: str)
             name=f"Active: {comp_name}",
             marker=dict(
                 symbol="star",
-                size=18,
+                size=17,
                 color="#0F4C81",
                 line=dict(width=1.5, color="#FFFFFF"),
             ),
@@ -239,13 +303,29 @@ def make_cipa_quadrant_chart(df_cipa: pd.DataFrame, ivive: dict, comp_name: str)
         )
     )
 
-    fig.update_xaxes(type="log", range=[-1.2, 3.2], title="Redfern Safety Margin (IC50_hERG / Cmax,free)")
-    fig.update_yaxes(range=[-4.5, 3.0], title="MICE Inward Offset  log10(IC50_hERG / min[Cav1.2, Nav1.5-late])")
+    fig.update_xaxes(
+        type="log",
+        range=[-1.2, 3.2],
+        tickvals=[0.1, 1, 10, 30, 100, 1000],
+        ticktext=["0.1x", "1x", "10x", "30x", "100x", "1000x"],
+        title="Redfern Safety Margin (IC50_hERG / Cmax,free)",
+    )
+    fig.update_yaxes(
+        range=[-4.5, 3.0],
+        title="MICE Offset [log10(hERG / Inward)]",
+    )
     fig.update_layout(
-        title=dict(text="Illustrative 12-Drug FDA CiPA Quadrant Map", font=dict(size=14)),
-        height=350,
-        margin=dict(l=10, r=15, t=40, b=35),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.34, xanchor="left", x=0),
+        title=dict(text="Illustrative 12-Drug FDA CiPA Quadrant Map", font=dict(size=14), y=0.97),
+        height=450,
+        margin=dict(l=55, r=20, t=65, b=115),
+        legend=dict(
+            orientation="h",
+            yanchor="top",
+            y=-0.27,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=11),
+        ),
         plot_bgcolor="#FFFFFF",
         paper_bgcolor="#FFFFFF",
     )
@@ -372,26 +452,36 @@ with tab_single:
             if enable_stage_b else None
         )
 
-        # 1. Executive KPI Strip (Single Row, Clean Bordered Cards)
-        kpi_cols = st.columns(5 if enable_stage_b else 3)
+# 1. Executive KPI Strip (Single Row, Clean Bordered Cards)
+        kpi_cols = st.columns([1.0, 0.9, 1.35, 1.0, 1.0] if enable_stage_b else [1.0, 1.0, 1.4])
         with kpi_cols[0].container(border=True):
-            st.metric("Stage A: P(hERG Blocker)", f"{res['p_blocker']:.3f}", delta=res["point_call"], delta_color="off")
+            st.metric(
+                "P(hERG Blocker)",
+                f"{res['p_blocker']:.3f}",
+                delta="Blocker (p >= 0.50)" if res["p_blocker"] >= 0.50 else "Non-Blocker (< 0.50)",
+                delta_color="off",
+            )
         with kpi_cols[1].container(border=True):
-            st.metric("Domain Similarity (Tmax)", f"{res['tmax']:.3f}", delta=res["domain_code"].upper(), delta_color="off")
+            st.metric("Domain (Tmax)", f"{res['tmax']:.3f}", delta=res["domain_code"].upper(), delta_color="off")
         with kpi_cols[2].container(border=True):
-            st.metric(f"Mondrian {conf_level}% Set", res["mondrian_set"], delta=f"Marginal: {res['marginal_set']}", delta_color="off")
+            st.metric(
+                f"Mondrian {conf_level}% Set",
+                res["mondrian_set"],
+                delta=f"Marg: {res['marginal_set']}",
+                delta_color="off",
+            )
 
         if enable_stage_b and ivive is not None:
             with kpi_cols[3].container(border=True):
                 st.metric(
-                    "Stage B: Redfern Margin",
+                    "Redfern Margin",
                     f"{ivive['redfern_margin']:.2f}x",
                     delta=">= 30x Wide" if ivive["redfern_margin"] >= 30.0 else "< 30x Narrow",
                     delta_color="normal" if ivive["redfern_margin"] >= 30.0 else "inverse",
                 )
             with kpi_cols[4].container(border=True):
                 st.metric(
-                    "Stage B: MICE Offset",
+                    "MICE Offset",
                     f"{ivive['mice_offset_log10']:+.2f}",
                     delta="Inward Offset" if ivive["mice_offset_log10"] >= -0.25 else "Unopposed IKr",
                     delta_color="normal" if ivive["mice_offset_log10"] >= -0.25 else "inverse",

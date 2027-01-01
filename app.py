@@ -525,16 +525,16 @@ with tab_single:
            {"Property": "LogP / TPSA / MR", "Value": f"{d['mol_logp']:.2f} / {d['tpsa']:.1f} / {d['mol_mr']:.1f}"},
            {"Property": "pH 7.4 Charge / Arom.", "Value": f"{d['est_charge_ph74']:+.0f} / {int(d['num_aromatic_rings'])}"},
            {"Property": "Salt Stripped", "Value": "Yes" if res["had_salt_stripped"] else "No"},
-       ])
-       st.dataframe(
-           meta_df,
-           hide_index=True,
-           use_container_width=True,
-           column_config={
-               "Property": st.column_config.TextColumn("Property", width="small"),
-               "Value": st.column_config.TextColumn("Value", width="large"),
-           },
-       )
+            ])
+            st.dataframe(
+                meta_df,
+                hide_index=True,
+                use_container_width=True,
+                column_config={
+                    "Property": st.column_config.TextColumn("Property", width="small"),
+                    "Value": st.column_config.TextColumn("Value", width="large"),
+                },
+            )
 
         with col_shap:
             st.plotly_chart(make_shap_chart(res["shap_df"], top_n=10), use_container_width=True)

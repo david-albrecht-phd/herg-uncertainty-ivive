@@ -131,7 +131,7 @@ def make_shap_chart(shap_df: pd.DataFrame, top_n: int = 10) -> go.Figure:
     fig.add_vline(x=0, line_width=1.2, line_color="#475569")
     fig.update_layout(
         title=dict(text="Top-10 Kv11.1 Biophysical Drivers (Exact TreeSHAP)", font=dict(size=14)),
-        xaxis_title="Contribution to P(hERG Blocker)  [Red: +Blocker | Blue: -Protective]",
+        xaxis_title="SHAP Impact on P(Blocker)  [Red: +Blocker | Blue: -Safe]",
         yaxis_title="",
         height=330,
         margin=dict(l=10, r=15, t=38, b=38),
@@ -458,7 +458,7 @@ with tab_single:
             st.metric(
                 "P(hERG Blocker)",
                 f"{res['p_blocker']:.3f}",
-                delta="Blocker (p >= 0.50)" if res["p_blocker"] >= 0.50 else "Non-Blocker (< 0.50)",
+                delta="Blocker (>=0.50)" if res["p_blocker"] >= 0.50 else "Non-Blocker (<0.50)",
                 delta_color="off",
             )
         with kpi_cols[1].container(border=True):
@@ -520,13 +520,21 @@ with tab_single:
 
             d = res["descriptors"]
             meta_df = pd.DataFrame([
-                {"Property": "InChIKey", "Value": res["inchikey"]},
-                {"Property": "2D Murcko Scaffold", "Value": res["murcko_scaffold_2d"]},
-                {"Property": "LogP / TPSA / MolMR", "Value": f"{d['mol_logp']:.2f} / {d['tpsa']:.1f} A^2 / {d['mol_mr']:.1f}"},
-                {"Property": "Est. Charge (pH 7.4) / Aromatic Rings", "Value": f"{d['est_charge_ph74']:+.0f} / {int(d['num_aromatic_rings'])}"},
-                {"Property": "Salt Stripped?", "Value": "Yes" if res["had_salt_stripped"] else "No"},
-            ])
-            st.dataframe(meta_df, hide_index=True, use_container_width=True)
+           {"Property": "InChIKey", "Value": res["inchikey"]},
+           {"Property": "2D Scaffold", "Value": res["murcko_scaffold_2d"]},
+           {"Property": "LogP / TPSA / MR", "Value": f"{d['mol_logp']:.2f} / {d['tpsa']:.1f} / {d['mol_mr']:.1f}"},
+           {"Property": "pH 7.4 Charge / Arom.", "Value": f"{d['est_charge_ph74']:+.0f} / {int(d['num_aromatic_rings'])}"},
+           {"Property": "Salt Stripped", "Value": "Yes" if res["had_salt_stripped"] else "No"},
+       ])
+       st.dataframe(
+           meta_df,
+           hide_index=True,
+           use_container_width=True,
+           column_config={
+               "Property": st.column_config.TextColumn("Property", width="small"),
+               "Value": st.column_config.TextColumn("Value", width="large"),
+           },
+       )
 
         with col_shap:
             st.plotly_chart(make_shap_chart(res["shap_df"], top_n=10), use_container_width=True)
@@ -566,14 +574,14 @@ with tab_single:
                     "hERG / IKr Block (%)": round(ivive["blk_herg_1x_pct"], 1),
                     "Cav1.2 / ICaL Block (%)": round(ivive["blk_cav12_1x_pct"], 1),
                     "Nav1.5-late / INaL Block (%)": round(ivive["blk_navL_1x_pct"], 1),
-                    "Dominant Inward Counterbalance": ivive["dominant_inward_channel"],
+                    "Dominant Inward Channel": ivive["dominant_inward_channel"],
                 },
                 {
                     "Exposure": f"3x Cmax,free ({3.0 * cmax_free:.4g} uM)",
                     "hERG / IKr Block (%)": round(ivive["blk_herg_3x_pct"], 1),
                     "Cav1.2 / ICaL Block (%)": round(ivive["blk_cav12_3x_pct"], 1),
                     "Nav1.5-late / INaL Block (%)": round(ivive["blk_navL_3x_pct"], 1),
-                    "Dominant Inward Counterbalance": ivive["dominant_inward_channel"],
+                    "Dominant Inward Channel": ivive["dominant_inward_channel"],
                 },
             ])
             st.dataframe(blk_tbl, hide_index=True, use_container_width=True)

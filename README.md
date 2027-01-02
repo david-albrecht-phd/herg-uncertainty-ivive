@@ -1,7 +1,6 @@
 # `herg-uncertainty-ivive` — Uncertainty-Aware Kv11.1 (hERG) Cardiotoxicity Screening & FDA CiPA IVIVE Bridge
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/david-albrecht-phd/herg-uncertainty-ivive)](https://github.com/david-albrecht-phd/herg-uncertainty-ivive/releases)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)[![Release](https://img.shields.io/badge/Release-v1.1.0-blue)](https://github.com/david-albrecht-phd/herg-uncertainty-ivive/releases)
 [![Workflow](https://img.shields.io/badge/Workflow-Human--Directed_AI_%2B_Adversarial_Audit-teal.svg)](#development-workflow--ai-transparency)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810561.svg)](https://doi.org/10.5281/zenodo.25810561)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://herg-uncertainty-ivive.streamlit.app/)
@@ -188,8 +187,9 @@ herg-uncertainty-ivive/
     └── tables/                                # Audited scorecards, conformal tables, SHAP & CiPA bridge CSVs
 ```
 
-- **`v1.1` (Next):** Interactive Streamlit CiPA Safety-Margin & Hill-Curve Explorer (no changes to `v1.0.0` spent test vault).
-- **Future `v2.0` / External Extension:** Continuous assay-aware `pIC50` regression on deduplicated ChEMBL / `TDC hERG_Karim`, asymmetric Mondrian `CV+`, OOF cost-weighted thresholding, and CNS `Kp,uu,brain` FIH therapeutic-index integration.
+- **`v1.1.0` (Live):** Hosted unified single-screen [Interactive Streamlit Explorer](https://herg-uncertainty-ivive.streamlit.app/) (`app.py`, modular `src/inference.py`, `5/5` automated `pytest` checks, plain-English Overview/How-To/Glossary, and Batch CSV screening) built on frozen `v1.0.0` weights with zero changes to the permanently spent sealed test vault (`n = 92`).
+- **`v1.2` (Next — Prospective External Check):** Read-only temporal and clinical evaluation of frozen `v1.0.0` weights across the 16 held-out FDA CiPA validation drugs, recent FDA-approved small molecules, clinical QTc trial holds, and historical market withdrawals (strictly InChIKey- and scaffold-audited for overlap).
+- **`v2.0` (Future Rebuild):** Continuous assay-aware pIC<sub>50</sub> regression across multi-channel cardiac ion channels (hERG, Na<sub>v</sub>1.5, Ca<sub>v</sub>1.2) on deduplicated ChEMBL, right-censored solubility-cap handling, asymmetric Mondrian `CV+`, OOF cost-weighted thresholding, and Monte Carlo IVIVE margin propagation.
 
 ## Development Workflow, AI Transparency & License
 

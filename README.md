@@ -1,7 +1,7 @@
 # `herg-uncertainty-ivive` — Uncertainty-Aware Kv11.1 (hERG) Cardiotoxicity Screening & FDA CiPA IVIVE Bridge
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.1.0_(Test_Vault_Spent)-informational.svg)](#governance--spent-test-declaration)
+[![Release](https://img.shields.io/github/v/release/david-albrecht-phd/herg-uncertainty-ivive)](https://github.com/david-albrecht-phd/herg-uncertainty-ivive/releases)
 [![Workflow](https://img.shields.io/badge/Workflow-Human--Directed_AI_%2B_Adversarial_Audit-teal.svg)](#development-workflow--ai-transparency)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25810561.svg)](https://doi.org/10.5281/zenodo.25810561)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://herg-uncertainty-ivive.streamlit.app/)
